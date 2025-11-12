@@ -1,5 +1,4 @@
-source YOUR CONDA ENVS
-source YOUR DOCKER
+
 
 
 # The Shellparameter that controls the mainprocess
@@ -16,15 +15,15 @@ MODEL_NAME='LLaMA2'
 # select the experiment's model
 # Experiments_setting='test'
 # Experiments_setting='zero_shot'
-# Experiments_setting='few_shot'
-Experiments_setting='lora'
+Experiments_setting='few_shot'
+# Experiments_setting='lora'
 # Experiments_setting='all_parameters'
 
 # select the dataset
 # dataset='test'
-# dataset='iemocap'
+dataset='iemocap'
 # dataset='meld'
-dataset='EmoryNLP'
+# dataset='EmoryNLP'
 
 # select the historical window for dataset
 # LLaMA 's context = 1024 is enough for almost dataset, except for iemocap.
@@ -61,13 +60,13 @@ echo "domain_base: ${domain_base}"
 emotion_prediction='False'
 echo "emotion_prediction: ${emotion_prediction}"
 
-# data_percent=1.0    # 1
+data_percent=1.0    # 1
 # data_percent=0.5    # 1/2
 # data_percent=0.25   # 1/4
 # data_percent=0.125  # 1/8
 # data_percent=0.0625 # 1/16 
 # data_percent=0.03125 # 1/32 
-data_percent=0.015625 # 1/64 
+# data_percent=0.015625 # 1/64 
 echo "data_percent: ${data_percent}"
 
 
@@ -148,7 +147,7 @@ then
         MODEL_PATH='LLaMA MODELPATH'
     elif [ ${MODEL_NAME} = 'LLaMA2' ]
     then
-        MODEL_PATH='LLaMA2 MODELPATH'
+        MODEL_PATH='../../models/llama2-7b'
     elif [ ${MODEL_NAME} = 'Bloom-560m' ]    
     then
         MODEL_PATH='Bloom-560m MODELPATH'
@@ -207,7 +206,7 @@ then
             --output_dir ./experiments/${MODEL_NAME}/${Experiments_setting}/${dataset}/${speaker_task} \
             --max_length ${MAX_LENGTH} \
             --batch_size ${BS} \
-            --deepspeed_config ./code/data_utils/deepspeed_config.json \
+            --deepspeed_config ./data_utils/deepspeed_config.json \
             --gradient_accumulation_steps ${accumulations} \
             --eval_batch_size 8 \
             --num_train_epochs 6 \
@@ -244,7 +243,7 @@ then
             # --output_dir ${Speaker_Model_output_dir} \
             # --max_length ${MAX_LENGTH} \
             # --batch_size ${BS} \
-            # --deepspeed_config ./code/data_utils/deepspeed_config.json \
+            # --deepspeed_config ./data_utils/deepspeed_config.json \
             # --gradient_accumulation_steps ${accumulations} \
             # --eval_batch_size 8 \
             # --num_train_epochs 3 \
@@ -270,7 +269,7 @@ then
             --output_dir ${Content_Model_output_dir} \
             --max_length ${MAX_LENGTH} \
             --batch_size ${BS} \
-            --deepspeed_config ./code/data_utils/deepspeed_config.json \
+            --deepspeed_config ./data_utils/deepspeed_config.json \
             --gradient_accumulation_steps ${accumulations} \
             --eval_batch_size 16 \
             --num_train_epochs 15 \
@@ -293,7 +292,7 @@ then
             --output_dir ./experiments/${MODEL_NAME}/${Experiments_setting}/${dataset}/demon \
             --max_length ${MAX_LENGTH} \
             --batch_size ${BS} \
-            --deepspeed_config ./code/data_utils/deepspeed_config.json \
+            --deepspeed_config ./data_utils/deepspeed_config.json \
             --gradient_accumulation_steps ${accumulations} \
             --eval_batch_size 8 \
             --num_train_epochs 8 \
@@ -313,7 +312,7 @@ then
             --output_dir ./experiments/${MODEL_NAME}/${Experiments_setting}/${dataset}/window_${historical_window}/LR_${LR}_BS_${BS}_per_${data_percent} \
             --max_length ${MAX_LENGTH} \
             --batch_size ${BS} \
-            --deepspeed_config ./code/data_utils/deepspeed_config.json \
+            --deepspeed_config ./data_utils/deepspeed_config.json \
             --gradient_accumulation_steps ${accumulations} \
             --eval_batch_size 8 \
             --num_train_epochs 6 \
@@ -343,7 +342,7 @@ then
             --output_dir ./experiments/${MODEL_NAME}/${Experiments_setting}/${dataset}/Predict/speaker/window_${historical_window} \
             --max_length ${MAX_LENGTH} \
             --batch_size ${BS} \
-            --deepspeed_config ./code/data_utils/deepspeed_config.json \
+            --deepspeed_config ./data_utils/deepspeed_config.json \
             --gradient_accumulation_steps ${accumulations} \
             --eval_batch_size 8 \
             --num_train_epochs 15 \
